@@ -1,0 +1,17 @@
+1) ادخل console.firebase.google.com بحساب جوجل واعمل مشروع جديد.
+2) Authentication ثم Sign-in method: فعّل Google.
+3) Firestore Database: اعمل قاعدة بيانات، وفي Rules الصق:
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+4) Project settings: ضيف Web app، وانسخ apiKey و authDomain و projectId و appId في ملف firebase-config.js
+5) ارفع الفولدر كله على app.netlify.com/drop (أسهل من الكمبيوتر). ممكن تحتاج تعمل حساب علشان اللينك يفضل شغال.
+6) في Firebase: Authentication ثم Settings ثم Authorized domains: ضيف عنوان موقعك من غير https://
+7) على الموبايل: افتح اللينك.
+   أندرويد (Chrome): القائمة ثم "Install app" أو "Add to Home screen".
+   آيفون (Safari): زرار المشاركة ثم "Add to Home Screen".

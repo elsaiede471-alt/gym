@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#111827">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر الجيم</title>
+<meta name="claude:search" content="دفتر جيم لتسجيل وزن الجسم وأوزان التمارين والعدّات، مع رسم بياني للتطور. Gym workout log and body weight tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f3;--card:#fff;--ink:#17202b;--mute:#5d6877;--line:#cfd5dd;--hi:#1f4fd1;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141a22;--card:#1d2530;--ink:#eef1f5;--mute:#9ca8b8;--line:#354152;--hi:#7ea2ff;--on:#0d1420}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141a22;--card:#1d2530;--ink:#eef1f5;--mute:#9ca8b8;--line:#354152;--hi:#7ea2ff;--on:#0d1420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}
+h1{font-weight:900;margin:0 0 4px}h2{font-size:1.05rem;margin:0 0 10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+form{display:flex;flex-wrap:wrap;gap:8px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input,select{flex:1 1 100px}
+button{cursor:pointer}
+.go{background:var(--hi);color:var(--on);border-color:var(--hi);font-weight:600;flex:1 1 100%}
+button:disabled{opacity:.5}
+.big{font-size:2rem;font-weight:900;color:var(--hi)}
+.mute{color:var(--mute);font-size:.9rem}
+svg{width:100%;height:auto;direction:ltr}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
+#steps,#avoid,#more{display:none}
+#video{display:none!important}
+#video{display:block;text-align:center;background:var(--hi);color:var(--on)!important;border-radius:8px;padding:12px;margin-top:10px;font-weight:900;text-decoration:none}
+main{padding-bottom:96px}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:140px;border:0;font-weight:600;min-height:48px}
+nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--hi);color:var(--on)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chip{min-height:48px;font-weight:600}
+#exs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+input,select,button{min-height:44px}
+html:root:root{color-scheme:dark;--bg:#0e1013;--card:#181b20;--ink:#f2f3f5;--mute:#98a0ac;--line:#2b3038;--hi:#ff6a2b;--on:#160a04}
+.bar{display:flex;gap:6px;margin-top:8px}.bar>*{flex:1}
+#act{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}#act i{display:block;height:100%;background:var(--hi)}
+#cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#cmp:empty{display:none}
+#cmp img{width:100%;border-radius:10px;background:#16191e}figure{margin:0;text-align:center}
+body{background:radial-gradient(90% 40% at 50% 0,#3a1c10,transparent) var(--bg);min-height:100vh}
+h1{font-size:2rem;background:linear-gradient(90deg,#ffb25c,#ff4d2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{border-radius:20px;padding:16px;background:linear-gradient(160deg,#1e2229,#14161b);box-shadow:0 12px 30px #0006}
+input,select,button{border-radius:12px;background:#22262e}
+button{transition:transform .1s,filter .15s}button:hover{filter:brightness(1.2)}button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid #ffb25c;outline-offset:2px}
+.go,nav button[aria-pressed=true],.chip[aria-pressed=true]{background:linear-gradient(135deg,#ffab4a,#ff4d2e);border-color:transparent;color:#1a0a03;box-shadow:0 6px 18px #ff4d2e40}
+nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--line);border-radius:18px;background:#181b20e6;backdrop-filter:blur(12px);max-width:540px;margin:auto}
+nav button{background:transparent}
+#view{border:1px solid #ffffff14}
+#ex{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;background:var(--bg);color:var(--ink);padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#ex>*{max-width:520px;margin-inline:auto}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.tiles>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1013"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("PWA Ready!"))
+            .catch(error => console.log(error));
+    });
+}
+</script><body>
+<main>
+<h1>دفتر الجيم</h1>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="login">ادخل بحساب جوجل</button><span class="mute" id="who" role="status"></span></div>
+<div id="week" style="font-weight:600"></div>
+<div class="mute" id="status" role="status">بحمّل بياناتك…</div>
+
+<section class="tab" data-t="add"><h2>تايمر الراحة</h2>
+<div class="big" id="left" style="text-align:center">0:00</div>
+<div class="bar"><button type="button" data-rest="60">60 ثانية</button><button type="button" data-rest="90">90 ثانية</button><button type="button" data-rest="120">دقيقتين</button><button type="button" data-rest="0">وقّف</button></div></section>
+
+<section class="tab" data-t="add"><h2>وزن جسمك</h2>
+<div class="mute" id="nextw"></div><form id="fw">
+<input type="date" name="date" required aria-label="التاريخ">
+<input type="number" name="kg" step="0.1" min="20" max="400" placeholder="وزنك (كجم)" required>
+<button class="go" disabled>سجّل الوزن</button>
+</form></section>
+
+<section class="tab" data-t="add"><h2>تمرين</h2>
+<form id="fx">
+<input type="date" name="date" required aria-label="التاريخ">
+<input name="name" list="names" placeholder="اسم التمرين" maxlength="60" required>
+<datalist id="names"><option value="بنش برس"><option value="سكوات"><option value="ديدليفت"><option value="ضغط كتف"><option value="سحب أمامي"><option value="باي"><option value="تراي"><option value="ضغط أرضي"></datalist>
+<input type="number" name="kg" step="0.5" min="0" max="1000" placeholder="الوزن (كجم)" required>
+<input type="number" name="reps" min="1" max="200" placeholder="العدّات" required>
+<button class="go" disabled>سجّل التمرين</button>
+<div class="mute" id="lastw"></div><div id="pr" role="status" style="font-weight:900;color:var(--hi)"></div>
+</form></section>
+
+<section class="tab" data-t="plan"><h2>جدولك</h2>
+<div style="display:flex;gap:8px"><button type="button" data-plan="2" style="flex:1">يومين</button><button type="button" data-plan="3" style="flex:1">3 أيام</button></div>
+<div id="plan"></div></section>
+
+<section class="tab" data-t="prog"><h2>تطورك</h2>
+<select id="pick" aria-label="اختار اللي عايز تشوف تطوره" style="width:100%"></select>
+<div id="stats"></div></section>
+
+<section class="tab" data-t="prog"><h2>السجل</h2><ul id="log"></ul></section>
+<section class="tab" data-t="mus"><h2>التمارين حسب العضلة</h2><p class="mute">دوس على أي تمرين علشان تسجّله.</p><div id="mus"></div></section>
+</main>
+<nav aria-label="أقسام الدفتر"><button type="button" data-go="mus">العضلات</button><button type="button" data-go="add">سجّل</button><button type="button" data-go="plan">جدولي</button><button type="button" data-go="prog">تطوري</button></nav>
+<script>
+const $=s=>document.querySelector(s);
+const BW='__bw';
+let rows=[],col=null,ready=false;
+const KEY='gymlog';
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+document.querySelectorAll('[type=date]').forEach(i=>i.value=today());
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+
+function render(){
+  const sorted=[...rows].sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t);
+  const names=[...new Set(sorted.filter(r=>r.name!==BW).map(r=>r.name))];
+  const pick=$('#pick'),cur=pick.value||BW;
+  pick.replaceChildren(...[BW,...names].map(n=>{const o=el('option',n===BW?'وزن الجسم':n);o.value=n;return o}));
+  pick.value=[BW,...names].includes(cur)?cur:BW;
+  stats(sorted.filter(r=>r.name===pick.value),pick.value===BW);
+
+  const log=$('#log');
+  log.replaceChildren(...sorted.reverse().slice(0,60).map(r=>{
+    const li=el('li');
+    li.append(el('span',r.date+' · '+(r.name===BW?'وزن الجسم':r.name)+' · '+r.kg+' كجم'+(r.reps?' × '+r.reps:'')));
+    const b=el('button','امسح');
+    b.onclick=()=>{if(b.dataset.sure){remove(r)}else{b.dataset.sure=1;b.textContent='متأكد؟';setTimeout(()=>{delete b.dataset.sure;b.textContent='امسح'},3000)}};
+    li.append(b);return li}));
+  if(!rows.length)log.append(el('li','لسه مفيش تسجيلات. ابدأ بوزنك النهارده.','mute'));
+}
+
+function stats(list,isBody){
+  const box=$('#stats');box.replaceChildren();
+  if(!list.length){box.append(el('p','سجّل أول مرة عشان يبان تطورك.','mute'));return}
+  const days={};
+  list.forEach(r=>days[r.date]=isBody?r.kg:Math.max(days[r.date]??0,r.kg));
+  const pts=Object.entries(days),first=pts[0][1],last=pts.at(-1)[1],diff=+(last-first).toFixed(1);
+  box.append(el('div',last+' كجم','big'));
+  box.append(el('div',pts.length<2?'سجّل يوم تاني عشان أقارن.':diff===0?'ثابت من أول تسجيل.':(diff>0?'زاد ':'قلّ ')+Math.abs(diff)+' كجم من أول تسجيل ('+first+' كجم).'));
+  if(!isBody){
+    const best=Math.max(...list.map(r=>r.kg));
+    const rm=Math.max(...list.map(r=>r.reps>1?r.kg*(1+r.reps/30):r.kg));
+    box.append(el('div','أعلى وزن: '+best+' كجم · أقصى عدّة تقديرية: '+rm.toFixed(1)+' كجم','mute'));
+  }
+  if(pts.length<2)return;
+  const v=pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),span=hi-lo||1;
+  const t=pts.map(p=>Date.parse(p[0])),dt=t.at(-1)-t[0];
+  const xy=pts.map((p,i)=>[40+(t[i]-t[0])/dt*300,130-(p[1]-lo)/span*110]);
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 360 160');
+  const add=(tag,a,text)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;svg.append(e)};
+  add('polyline',{points:xy.join(' '),fill:'none',stroke:'var(--hi)','stroke-width':3});
+  xy.forEach(([x,y])=>add('circle',{cx:x,cy:y,r:4,fill:'var(--hi)'}));
+  const lab={fill:'var(--mute)','font-size':11};
+  add('text',{x:0,y:24,...lab},hi);if(hi!==lo)add('text',{x:0,y:134,...lab},lo);
+  add('text',{x:40,y:155,...lab},pts[0][0]);add('text',{x:340,y:155,'text-anchor':'end',...lab},pts.at(-1)[0]);
+  box.append(svg);
+}
+
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){return false}}
+function fail(){$('#status').textContent='الحفظ مانفعش. جرّب تاني.'}
+
+async function add(r){
+  if(col){try{await col.doc(r.id).set(r)}catch(e){fail();return false}}
+  rows=[...rows.filter(x=>x.id!==r.id),r];
+  if(!col&&!saveLocal())fail();
+  render();return true;
+}
+async function remove(r){
+  if(col){try{await col.doc(r.id).delete()}catch(e){fail();return}}
+  rows=rows.filter(x=>x.id!==r.id);
+  if(!col)saveLocal();
+  render();
+}
+
+for(const f of [$('#fw'),$('#fx')])f.onsubmit=async e=>{
+  e.preventDefault();if(!ready)return;
+  const d=new FormData(f),t=Date.now();
+  const r={id:'r'+t+Math.floor(Math.random()*1000),t,date:d.get('date'),kg:+d.get('kg'),name:f.id==='fw'?BW:d.get('name').trim()};
+  if(f.id==='fx'){r.reps=+d.get('reps');if(!r.name)return}
+  const b=f.querySelector('.go');b.disabled=true;
+  if(await add(r)){
+    if(r.name!==BW){$('#pick').value=r.name;f.elements.reps.value=''}else{f.elements.kg.value='';$('#pick').value=BW}
+    render();
+  }
+  b.disabled=false;
+};
+$('#pick').onchange=render;
+
+const PLAN={
+2:[['سكوات','ليج اكستنشن','سمانة','شيست بريس','بنش برس','شيست فلاي','كتف أمامي','بوش داون تراي','أوفر هيد تراي'],
+['ديدليفت','ليج بريس','ضمة','سحب عالي','سحب أرضي','تي بار','كتف خلفي (فراشة)','ترابيس','باي','ريفيرس كيرل']],
+3:[['شيست بريس','بنش برس','شيست فلاي','ضغط كتف','كتف أمامي','بوش داون تراي','أوفر هيد تراي'],
+['ديدليفت','سحب عالي','سحب أرضي','تي بار','كتف خلفي (فراشة)','ترابيس','باي','ريفيرس كيرل'],
+['سكوات','ليج بريس','ليج اكستنشن','سمانة','ضمة']]};
+function doneList(){try{const d=JSON.parse(localStorage.getItem('gymdone'));if(d&&d.date===today())return d.keys}catch(e){}return window.memDone||[]}
+function mark(b){const ok=doneList().includes(b.dataset.key);b.textContent=(ok?'✅ ':'')+b.dataset.n;b.style.borderColor=ok?'#37c871':''}
+function plan(k){
+  document.querySelectorAll('[data-plan]').forEach(b=>b.className=b.dataset.plan==k?'go':'');
+  $('#plan').replaceChildren(...PLAN[k].map((day,i)=>{const d=el('div');d.append(el('h2','اليوم '+(i+1)));d.style.marginTop='12px';
+    day.forEach(n=>{const b=el('button',n);b.type='button';b.style.margin='0 0 6px 6px';b.dataset.n=n;b.dataset.key=k+'|'+i+'|'+n;mark(b);b.onclick=()=>openEx(b);d.append(b)});return d}));
+  try{localStorage.setItem('gymplan',k)}catch(e){}
+}
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>plan(b.dataset.plan));
+let saved;try{saved=localStorage.getItem('gymplan')}catch(e){}
+plan(PLAN[saved]?saved:2);
+
+function start(msg){
+  ready=true;$('#status').textContent=msg;
+  document.querySelectorAll('.go').forEach(b=>b.disabled=false);render();
+}
+function local(){
+  col=null;
+  try{rows=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){rows=[]}
+  start('البيانات محفوظة على المتصفح ده بس.');
+}
+(async()=>{
+  try{
+    const db=window.claude&&await claude.use('db'),user=db&&await claude.use('user');
+    const id=user&&await user.id();
+    if(!id)return local();
+    col=db.collection('data/users/'+id);
+    col.onSnapshot(s=>{
+      rows=s.docs.map(d=>({...d.data()}));
+      if(ready)render();else start('بياناتك محفوظة في حسابك.');
+    },()=>{$('#status').textContent='معرفتش أحمّل بياناتك. افتح الصفحة تاني.'});
+  }catch(e){local()}
+})();
+</script>
+<script>
+function show(t){
+  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.dataset.t===t));
+  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===t));
+  scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+show('add');
+</script>
+<script>
+(()=>{
+let end=0,tick;
+function left(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('#left').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');return s}
+document.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>{
+  clearInterval(tick);const n=+b.dataset.rest;end=Date.now()+n*1000;left();
+  if(n)tick=setInterval(()=>{if(!left()){clearInterval(tick);$('#left').textContent='يلا، المجموعة الجاية';if(navigator.vibrate)navigator.vibrate([200,100,200])}},250)});
+const name=$('#fx').elements.name;
+function hint(){
+  const l=rows.filter(r=>r.name===name.value.trim()).sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t).at(-1);
+  $('#lastw').textContent=l?'آخر مرة: '+l.kg+' كجم × '+l.reps:'';
+  // أيام التمرين في آخر 7 أيام
+  const d=new Date(today());d.setDate(d.getDate()-6);const from=d.toISOString().slice(0,10);
+  const days=new Set(rows.filter(r=>r.name!==BW&&r.date>=from&&r.date<=today()).map(r=>r.date)).size;
+  $('#week').textContent='🔥 أيام تمرينك في آخر 7 أيام: '+days;
+}
+name.addEventListener('input',hint);
+const oldRender=render,oldAdd=add;
+render=()=>{oldRender();hint()};
+add=async r=>{
+  const before=rows.filter(x=>x.name===r.name&&x.id!==r.id).map(x=>x.kg);
+  const ok=await oldAdd(r);
+  if(ok&&r.name!==BW)$('#pr').textContent=before.length&&r.kg>Math.max(...before)?'🏆 رقم قياسي جديد في '+r.name+'!':'';
+  return ok;
+};
+hint();
+})();
+</script>
+<script>
+(()=>{
+// [اسم التمرين، العضلة المستهدفة، المساعدة]
+const G={
+'الصدر':[['شيست بريس','الصدر','التراي والكتف الأمامي'],['شيست فلاي','الصدر','الكتف الأمامي']],
+'الضهر':[['سحب عالي','المجانص','الباي'],['سحب أرضي','منتصف الضهر والمجانص','الباي'],['تي بار','المجانص ومنتصف الضهر','الباي والكتف الخلفي']],
+'الكتف والترابيس':[['كتف أمامي','الكتف الأمامي',''],['كتف خلفي (فراشة)','الكتف الخلفي','منتصف الضهر'],['ترابيس','الترابيس العلوية','']],
+'الباي والساعد':[['باي','الباي','الساعد'],['ريفيرس كيرل','الساعد (العضدية الكعبرية)','الباي']],
+'التراي':[['بوش داون تراي','التراي، وخصوصاً الرأس الجانبي',''],['أوفر هيد تراي','التراي، وخصوصاً الرأس الطويل','']],
+'الرجل':[['ليج اكستنشن','الفخذ الأمامي',''],['ليج بريس','الفخذ الأمامي والمؤخرة',''],['سكوات','الفخذ الأمامي والمؤخرة','أسفل الضهر'],['سمانة','السمانة',''],['ضمة','الفخذ الداخلي','']]};
+const name=$('#fx').elements.name;
+$('#names').replaceChildren(...Object.values(G).flat().map(([n])=>{const o=el('option');o.value=n;return o}));
+for(const g in G){
+  const list=el('ul');
+  G[g].forEach(([n,main,help])=>{const li=el('li'),b=el('button',n),d=el('div');b.type='button';
+    d.append(el('div',main),el('div',help?'مساعد: '+help:'','mute'));
+    b.onclick=()=>{name.value=n;name.dispatchEvent(new Event('input'));show('add')};
+    li.append(b,d);list.append(li)});
+  const h=el('h2',g);h.style.margin='16px 0 4px';$('#mus').append(h,list);
+}
+})();
+</script>
+<dialog id="ex" aria-labelledby="exn" >
+<h2 id="exn"></h2><div class="tiles"><div>المجموعات<input class="big" id="nsets" type="number" inputmode="numeric" min="1" max="20" aria-label="المجموعات" style="width:100%;text-align:center"></div><div>عدّات المجموعة دي<input class="big" id="nreps" type="number" inputmode="numeric" min="1" max="200" aria-label="العدّات" style="width:100%;text-align:center"></div></div>
+<div style="text-align:center;margin-top:10px"><div id="exs" class="mute"></div><div id="clock" role="timer" style="font-size:3.2rem;font-weight:900"></div>
+<div id="setsdone" style="font-weight:600"></div></div>
+<div class="bar"><button type="button" class="go" id="set">خلصت مجموعة</button></div>
+<div class="bar"><button type="button" id="addset">+ زوّد مجموعة</button><button type="button" id="undo">امسح آخر مجموعة</button></div>
+<div id="msg" role="status" style="color:var(--hi);text-align:center"></div><ul id="replist"></ul>
+<div class="bar"><button type="button" id="tstart">شغّل التايمر</button><button type="button" id="treset">صفّر</button></div>
+<div id="view" role="img" style="border-radius:14px;background:radial-gradient(circle at 50% 30%,#353a43,#0b0c0f);margin-top:8px"></div>
+<div id="exm"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="go" id="ok">تمام</button></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button type="button" id="close" style="flex:1">اقفل</button></div></dialog>
+<script>
+(()=>{
+// [مجموعات، عدات، راحة، أساسي، مساعد]
+const c=['4','8–12','دقيقتين'],m=['3','10–12','90 ثانية'],i=['3','12–15','60 ثانية'];
+const E={'شيست بريس':[...c,['chest'],['tri','fdelt']],'بنش برس':[...c,['chest'],['tri','fdelt']],'شيست فلاي':[...i,['chest'],['fdelt']],
+'سحب عالي':[...m,['lats'],['bi','back']],'سحب أرضي':[...m,['back','lats'],['bi']],'تي بار':[...c,['lats','back'],['bi','rdelt','trap']],
+'ضغط كتف':[...m,['fdelt','sdelt'],['tri','trap']],'كتف أمامي':[...i,['fdelt'],[]],'كتف خلفي (فراشة)':[...i,['rdelt'],['back']],'ترابيس':[...i,['trap'],[]],
+'باي':[...i,['bi'],['fore']],'ريفيرس كيرل':[...i,['fore'],['bi']],'بوش داون تراي':[...i,['tri'],[]],'أوفر هيد تراي':[...i,['tri'],[]],
+'سكوات':['4','6–10','2–3 دقايق',['quad','glute'],['low','ham']],'ديدليفت':['3','5–8','3 دقايق',['low','glute','ham'],['trap','quad']],
+'ليج بريس':[...c,['quad','glute'],['ham']],'ليج اكستنشن':[...i,['quad'],[]],'سمانة':['4','15–20','60 ثانية',['calf'],[]],'ضمة':[...i,['adduct'],[]]};
+const AR={chest:'الصدر',tri:'التراي',fdelt:'الكتف الأمامي',sdelt:'الكتف الجانبي',rdelt:'الكتف الخلفي',lats:'المجانص',back:'منتصف الضهر',trap:'الترابيس',bi:'الباي',fore:'الساعد',quad:'الفخذ الأمامي',glute:'المؤخرة',low:'أسفل الضهر',ham:'الفخذ الخلفي',calf:'السمانة',adduct:'الفخذ الداخلي'};
+const dlg=$('#ex');let cur;
+// [muscle, fiber angle, outline of one side]
+const arm=[['fore',-12,'M60 173C70 168 77 182 78 196L82 236L76 238C70 215 63 195 60 173Z'],['fore',-20,'M58 176C62 195 68 215 74 238L72 238C64 218 55 195 58 176Z'],['n',0,'M73 241L83 239C91 250 90 264 84 270C77 266 73 254 73 241Z']];
+const delt=[['delt',-35,'M34 76C50 73 63 84 63 104L58 122C55 105 46 88 34 76Z'],['delt',-50,'M32 78C45 87 55 103 57 121C48 112 40 96 29 82Z']];
+const base=[['n',0,'M0 8C12 8 18 18 17 32C16 45 8 53 0 53Z']];
+const heads=k=>[['sdelt',delt[0][1],delt[0][2]],[k,delt[1][1],delt[1][2]]];
+const front=[...base,...heads('fdelt'),...arm,
+['n',75,'M0 55L10 50L12 68L0 76Z'],['trap',50,'M12 56L14 66L33 75L7 76Z'],
+['chest',68,'M1 80L28 78C38 84 46 94 49 103C35 96 18 95 1 98Z'],['chest',95,'M1 100C18 97 36 98 49 105L50 112C42 129 20 134 1 126Z'],
+['bi',-8,'M50 115C56 112 59 140 60 169C52 163 46 140 50 115Z'],['bi',-8,'M53 114C63 118 66 145 62 168C59 150 57 130 53 114Z'],['tri',-10,'M62 113C70 125 72 148 67 166L63 165C68 145 66 128 62 113Z'],
+['abs',0,'M2 130Q12 127 20 133L20 146Q11 143 2 147Z'],['abs',0,'M2 150Q11 146 20 149L20 163Q11 160 2 164Z'],['abs',0,'M2 167Q11 163 20 166L20 180Q11 178 2 181Z'],['abs',0,'M2 184Q11 181 20 183C19 200 12 218 2 224Z'],
+['serr',60,'M36 126L47 119L43 132L25 136Z'],['serr',60,'M26 139L43 135L41 144L24 143Z'],['serr',60,'M25 146L41 147L39 156L23 150Z'],
+['obl',-35,'M23 153L39 159C36 175 36 190 39 207L22 221C21 195 22 175 23 153Z'],
+['adduct',20,'M3 232L22 226C15 250 12 280 9 305C4 285 1 255 3 232Z'],['quad',0,'M26 227C36 245 35 295 25 330C17 305 14 258 26 227Z'],['quad',-12,'M37 214C50 240 47 300 33 336L28 330C38 295 39 255 29 226Z'],['quad',25,'M12 288C22 292 25 320 21 337C11 340 7 328 8 316Z'],
+['n',0,'M21 338C29 336 33 342 31 350C28 358 15 358 12 349C12 342 15 339 21 338Z'],['calf',8,'M10 360C5 377 8 395 15 408L16 368Z'],['tib',-5,'M21 361C36 362 36 390 28 428L22 430C22 405 16 380 21 361Z'],['n',0,'M19 433L29 432C31 444 41 448 38 453L17 453Z']];
+const back=[...base,...heads('rdelt'),...arm,
+['trap',55,'M1 48L10 51C11 66 20 72 33 77L14 90L1 94Z'],['trap',-30,'M1 97L14 93L1 142Z'],['back',65,'M17 93L34 80C40 88 45 98 47 108C36 112 24 106 17 93Z'],
+['lats',40,'M3 143L15 101C24 112 36 117 49 113C46 140 34 160 20 188L3 165Z'],['low',5,'M2 169L17 191L15 216L2 216Z'],['obl',35,'M21 190L39 164C36 180 37 195 39 207L19 214Z'],
+['tri',8,'M49 113C57 120 58 145 57 169C48 156 45 130 49 113Z'],['tri',-18,'M53 112C66 115 72 143 66 161L60 169C62 145 60 126 53 112Z'],
+['glute',40,'M15 217L39 209L43 232C35 222 25 217 15 217Z'],['glute',50,'M2 219C22 215 42 229 41 249C36 270 12 270 2 257Z'],
+['ham',-6,'M4 265C10 272 16 272 21 271C23 295 22 320 17 342C9 325 4 295 4 265Z'],['ham',8,'M23 271C30 270 36 266 40 260C43 295 36 320 29 342L24 340C27 315 26 290 23 271Z'],
+['n',0,'M17 345L24 344L29 353L13 352Z'],['calf',12,'M13 355C24 354 23 390 20 403C9 398 6 372 13 355Z'],['calf',-12,'M24 355C37 360 37 388 23 405C23 385 27 370 24 355Z'],['n',0,'M18 405L24 406L28 434L18 434Z'],['n',0,'M18 436L28 436L32 453L16 453Z']];
+const NS='http://www.w3.org/2000/svg',mk=(t,a,to)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(to)to.append(e);return e};
+const svg=mk('svg',{viewBox:'0 0 360 462',role:'img','aria-label':'العضلات المستهدفة من قدام ومن ورا'},$('#view')),defs=mk('defs',{},svg);
+for(const [id,a,b] of [['N','#6a707b','#2c3038'],['P','#ff8a3d','#b30f0b'],['H','#e2874a','#7a341c']]){
+  const g=mk('radialGradient',{id:'g'+id,cx:'40%',cy:'30%',r:'75%'},defs);mk('stop',{offset:0,'stop-color':a},g);mk('stop',{offset:1,'stop-color':b},g);
+}
+const done={},fiber=a=>{if(!done[a]){done[a]=1;const t=mk('pattern',{id:'f'+(a+180),width:3.4,height:9,patternUnits:'userSpaceOnUse',patternTransform:`rotate(${a})`},defs);mk('path',{d:'M1 0V9',stroke:'#fff','stroke-opacity':.17,'stroke-width':.7},t);mk('path',{d:'M2.7 0V9',stroke:'#000','stroke-opacity':.28,'stroke-width':.6},t)}return `url(#f${a+180})`};
+const all=[];
+[[front,92],[back,268]].forEach(([list,x])=>[1,-1].forEach(side=>{
+  const g=mk('g',{transform:`translate(${x} 0) scale(${side} 1)`},svg);
+  list.forEach(([k,a,d])=>{const m=mk('g',{},g),base=mk('path',{d,fill:'url(#gN)',stroke:'#14161b','stroke-width':1.1,'stroke-linejoin':'round'},m);if(k!=='n'){mk('path',{d,fill:fiber(a)},m);all.push({k,m,base})}});
+}));
+function paintMap(main,help){all.forEach(({k,m,base})=>{const p=main.includes(k),h=help.includes(k);base.setAttribute('fill',`url(#g${p?'P':h?'H':'N'})`);m.style.filter=p?'drop-shadow(0 0 5px #ff4a1c)':''})}
+const label=()=>$('#ok').textContent=doneList().includes(cur.dataset.key)?'شيل علامة الصح':'تمام ✅';
+window.openEx=b=>{
+  cur=b;const [sets,reps,rest,main,help]=E[b.dataset.n],names=a=>a.map(k=>AR[k]).join('، ');
+  $('#exn').textContent=b.dataset.n;$('#exs').textContent=sets+' مجموعات × '+reps+' عدّة، راحة '+rest;
+  $('#exm').textContent='🔴 '+names(main)+(help.length?'  🟠 '+names(help):'');
+  label();dlg.showModal();
+  paintMap(main,help);
+};
+$('#ok').onclick=()=>{
+  const k=cur.dataset.key,l=doneList(),was=l.includes(k),next=was?l.filter(x=>x!==k):[...l,k];
+  window.memDone=next;try{localStorage.setItem('gymdone',JSON.stringify({date:today(),keys:next}))}catch(e){}
+  mark(cur);if(was)label();else dlg.close();
+};
+$('#close').onclick=()=>dlg.close();
+})();
+</script>
+<script>
+(()=>{
+const SEC={'دقيقتين':120,'90 ثانية':90,'60 ثانية':60,'2–3 دقايق':150,'3 دقايق':180};
+let rest=90,left=90,tick=null,done=0,total=0,resting=false;
+const ends=(()=>{try{return JSON.parse(localStorage.getItem('gymrest'))||{}}catch(e){return {}}})();
+const show_=()=>{$('#clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#tstart').textContent=tick?'وقّف التايمر':'شغّل التايمر';$('#setsdone').textContent='خلصت '+done+' من '+total+' مجموعات';$('#set').disabled=resting||done>=total;$('#set').textContent=resting?'استنى التايمر يخلص':'خلصت مجموعة'};
+const stop=()=>{clearInterval(tick);tick=null};
+function run(){
+  stop();const end=Date.now()+left*1000;
+  if(resting){ends[ex]=end;try{localStorage.setItem('gymrest',JSON.stringify(ends))}catch(e){}}
+  tick=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){stop();left=rest;resting=false;if(navigator.vibrate)navigator.vibrate([200,100,200])}show_()},250);show_();
+}
+$('#tstart').onclick=()=>{if(tick){stop();show_()}else run()};
+$('#treset').onclick=()=>{stop();left=rest;if(resting)run();else show_()};
+let ex;
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const mem={};
+function todayReps(){const d=read('gymreps');return d.date===today()?d.ex:mem}
+function keep(list){const all=todayReps();all[ex]=list;write('gymreps',{date:today(),ex:all})}
+let list=[];
+function sync(){
+  done=list.length;$('#replist').replaceChildren(...list.map((n,i)=>el('li','المجموعة '+(i+1)+': '+n+' عدّة')));
+  $('#set').disabled=done>=total;show_();
+}
+function remember(){const all=read('gymsets');all[ex]={sets:total};write('gymsets',all)}
+$('#set').onclick=()=>{
+  const n=Math.floor(+$('#nreps').value);
+  if(!(n>0)){$('#msg').textContent='اكتب عدد العدّات اللي لعبتها الأول.';$('#nreps').focus();return}
+  list.push(n);keep(list);$('#msg').textContent='';$('#nreps').value='';$('#nreps').placeholder=n;
+  left=rest;resting=true;run();if(list.length>=total)$('#msg').textContent='خلصت كل المجموعات. تقدر تزوّد واحدة.';sync();
+};
+$('#addset').onclick=()=>{total++;$('#nsets').value=total;remember();$('#msg').textContent='';sync()};
+$('#undo').onclick=()=>{list.pop();stop();resting=false;left=rest;delete ends[ex];try{localStorage.setItem('gymrest',JSON.stringify(ends))}catch(e){}keep(list);$('#msg').textContent='';sync()};
+$('#nsets').oninput=()=>{total=Math.max(0,Math.floor(+$('#nsets').value)||0);remember();sync()};
+const open_=window.openEx;
+window.openEx=b=>{
+  stop();open_(b);
+  // النص اللي فيه المجموعات والعدّات والراحة بيتقسم على المربعات
+  const [,sets,reps,r]=$('#exs').textContent.match(/^(\S+) مجموعات × (\S+) عدّة، راحة (.+)$/);
+  ex=b.dataset.n;const mine=read('gymsets')[ex]||{};
+  list=[...(todayReps()[ex]||[])];total=Math.max(+mine.sets||+sets,list.length);
+  $('#nsets').value=total;$('#nreps').value='';$('#nreps').placeholder=list.at(-1)||parseInt(reps);$('#msg').textContent='';
+  $('#exs').textContent='المقترح: '+sets+' مجموعات، '+reps.replace('–',' لـ ')+' عدّة. الراحة '+r;
+  rest=left=SEC[r]||90;
+  const wait=Math.ceil(((ends[ex]||0)-Date.now())/1000);resting=wait>0;if(resting){left=wait;run()}sync();$('#ex').scrollTop=0;
+  try{history.pushState({ex:1},'')}catch(e){}
+};
+$('#ex').addEventListener('close',()=>{stop();try{if(history.state&&history.state.ex)history.back()}catch(e){}});
+addEventListener('popstate',()=>{if($('#ex').open)$('#ex').close()});
+})();
+</script>
+<script>
+(()=>{
+function due(){
+  const last=rows.filter(r=>r.name===BW).map(r=>r.date).sort().at(-1);
+  let next='';if(last){const d=new Date(last);d.setDate(d.getDate()+14);next=d.toISOString().slice(0,10)}
+  const wait=next>today();
+  $('#fw').style.display=wait?'none':'';
+  $('#nextw').textContent=wait?'وزنك متسجّل. المرة الجاية يوم '+next:'سجّل وزنك، وهسألك عليه تاني بعد أسبوعين.';
+}
+const before=render;render=()=>{before();due()};due();
+})();
+</script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>
