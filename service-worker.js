@@ -1,10 +1,12 @@
-const CACHE_NAME = "my-app-v1";
+
+const CACHE_NAME = "my-app-v2";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./style.css",
-  "./script.js"
+  "./manifest.json",
+  "./firebase-config.js",
+  "./sync.js"
 ];
 
 // Install
@@ -27,6 +29,8 @@ self.addEventListener("activate", event => {
       );
     })
   );
+
+  self.clients.claim();
 });
 
 // Fetch
