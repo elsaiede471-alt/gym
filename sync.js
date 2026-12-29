@@ -1,7 +1,6 @@
 import config from './firebase-config.js';
 const KEYS=['gymlog','gymdone','gymsets','gymreps','gymrest','gymplan'],V='https://www.gstatic.com/firebasejs/13.5.1/';
 const btn=document.querySelector('#login'),who=document.querySelector('#who');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const raw=Storage.prototype.setItem;
 const meta=()=>JSON.parse(localStorage.getItem('gymsync')||'{}'),save=m=>raw.call(localStorage,'gymsync',JSON.stringify(m));
 const local=()=>Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]).filter(([,v])=>v!==null));
